@@ -98,8 +98,6 @@ document.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('clic
  $('#announcement').textContent=local('Menu language: English.','મેનુની ભાષા: ગુજરાતી.');
 }));
 $('#search').addEventListener('input',()=>{closedSearchCategories.clear();renderMenu();});
-$('#nav-toggle').addEventListener('click',()=>{const open=$('#navigation').classList.toggle('open');$('#nav-toggle').setAttribute('aria-expanded',String(open));});
-$('#navigation').addEventListener('click',e=>{if(e.target.closest('a')){$('#navigation').classList.remove('open');$('#nav-toggle').setAttribute('aria-expanded','false');}});
 document.querySelectorAll('[data-category]').forEach(a=>a.addEventListener('click',()=>{openCategories.add(a.dataset.category);$('#search').value='';closedSearchCategories.clear();renderMenu();}));
 document.querySelectorAll('[data-cart]').forEach(b=>b.addEventListener('click',()=>{$('#cart-dialog').showModal();}));
 $('#close-cart').addEventListener('click',()=>$('#cart-dialog').close());
