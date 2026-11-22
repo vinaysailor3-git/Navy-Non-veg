@@ -16,4 +16,26 @@ export const gujarati = {
  'Preparation time: 20 minutes · 2 pcs per dish. Source size prices: ₹350 / ₹450 / ₹650; dish mapping is unverified.':'બનાવવાનો સમય: ૨૦ મિનિટ · દરેક ડિશમાં ૨ નંગ. મૂળ મેનુના કદ મુજબ ભાવ: ₹350 / ₹450 / ₹650; વાનગી પ્રમાણે ભાવની પુષ્ટિ બાકી છે.',
  'Seasonal availability and prices subject to confirmation.':'મોસમ મુજબ ઉપલબ્ધતા અને ભાવની પુષ્ટિ કરાવવી જરૂરી છે.',
 };
+Object.assign(gujarati, {
+ 'MADE FOR YOUR APPETITE':'તમારી પસંદગીનો સ્વાદ', 'Your order':'તમારો ઓર્ડર', 'Close order':'ઓર્ડર બંધ કરો',
+ 'Your favourites go here.':'તમારી મનપસંદ વાનગીઓ અહીં દેખાશે.', 'Explore the menu and add something delicious.':'મેનુમાંથી તમારી મનપસંદ વાનગીઓ ઉમેરો.', 'Explore menu':'મેનુ જુઓ',
+ 'Your name':'તમારું નામ', 'Phone':'ફોન નંબર', '(optional)':'(વૈકલ્પિક)', 'Continue to WhatsApp':'WhatsApp પર આગળ વધો', 'Bill image':'બિલની છબી', 'Your bill image':'તમારા બિલની છબી', 'Share image':'છબી શેર કરો', 'Download image':'છબી ડાઉનલોડ કરો', 'Customer WhatsApp':'ગ્રાહકનું WhatsApp', 'View order':'ઓર્ડર જુઓ',
+ 'Known-price subtotal':'જાણીતા ભાવનો પેટા કુલ', 'Total':'કુલ', 'Qty':'સંખ્યા', 'Price requires verification':'ભાવની પુષ્ટિ જરૂરી છે',
+ 'Size / seasonal items and their extras are additional. The restaurant must confirm their prices and the final total.':'કદ / મોસમી વાનગીઓ અને તેમના વધારાના ચાર્જ અલગ છે. રેસ્ટોરન્ટ પાસેથી ભાવ અને અંતિમ કુલની પુષ્ટિ કરાવો.',
+ 'Please confirm availability and any additional charges with the restaurant.':'ઉપલબ્ધતા અને વધારાના ચાર્જ વિશે રેસ્ટોરન્ટ સાથે પુષ્ટિ કરાવો.',
+ 'Review and press Send in WhatsApp. Your order is confirmed only after the restaurant replies.':'WhatsApp માં ઓર્ડર તપાસીને મોકલો. રેસ્ટોરન્ટ જવાબ આપે પછી જ ઓર્ડરની પુષ્ટિ થશે.',
+ 'Share image opens your device’s share menu; select WhatsApp and the customer. To use the entered customer number, download the image, open Customer WhatsApp, then attach and send it. Images are not sent automatically.':'છબી શેર કરો દબાવવાથી તમારા ઉપકરણનું શેર મેનુ ખુલશે; WhatsApp અને ગ્રાહક પસંદ કરો. દાખલ કરેલા નંબર પર મોકલવા છબી ડાઉનલોડ કરો, ગ્રાહકનું WhatsApp ખોલો અને છબી જોડીને મોકલો. છબી આપમેળે મોકલાતી નથી.',
+ 'Generated order bill with items, quantities and prices':'વાનગીઓ, સંખ્યા અને ભાવ સાથે બનાવેલું ઓર્ડર બિલ',
+ 'Generating bill image…':'બિલની છબી બની રહી છે…', 'Bill image is ready. Share or download it below.':'બિલની છબી તૈયાર છે. નીચે શેર અથવા ડાઉનલોડ કરો.',
+ 'Share action completed. Check your messaging app for delivery.':'શેર કરવાની પ્રક્રિયા પૂરી થઈ. સંદેશ પહોંચ્યો છે કે નહીં તે તમારી એપમાં તપાસો.',
+ 'Image sharing is unavailable in this browser. Download the image, then attach it in the customer’s WhatsApp chat.':'આ બ્રાઉઝરમાં છબી શેર કરવાની સુવિધા ઉપલબ્ધ નથી. છબી ડાઉનલોડ કરીને ગ્રાહકની WhatsApp ચેટમાં જોડો.',
+ 'Sharing cancelled. The image is still ready.':'શેર કરવાનું રદ થયું. છબી હજી તૈયાર છે.',
+ 'Could not share. Download the image and attach it in WhatsApp instead.':'શેર થઈ શક્યું નથી. છબી ડાઉનલોડ કરીને WhatsApp માં જોડો.',
+ 'Enter a valid Indian customer mobile number above, then generate the bill again.':'ઉપર ગ્રાહકનો માન્ય ભારતીય મોબાઇલ નંબર દાખલ કરો, પછી બિલ ફરી બનાવો.',
+ 'Attach the downloaded bill image in the customer’s chat and press Send.':'ડાઉનલોડ કરેલી બિલની છબી ગ્રાહકની ચેટમાં જોડો અને મોકલો.',
+ 'Could not generate the image. Please try again.':'છબી બની શકી નથી. કૃપા કરીને ફરી પ્રયાસ કરો.',
+ 'Image generation is not supported in this browser.':'આ બ્રાઉઝરમાં છબી બનાવવાની સુવિધા ઉપલબ્ધ નથી.',
+ 'This order is too long for one image. Please generate smaller bills.':'આ ઓર્ડર એક છબી માટે ઘણો લાંબો છે. કૃપા કરીને નાના બિલ બનાવો.',
+ 'Add items before generating a bill.':'બિલ બનાવતાં પહેલાં વાનગીઓ ઉમેરો.',
+});
 export function translate(text, language) { return language === 'gu' ? (gujarati[text] ?? text) : text; }

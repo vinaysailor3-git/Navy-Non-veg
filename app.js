@@ -1,9 +1,13 @@
+import {createBillImage, customerWhatsAppNumber} from './bill.js';
 import {translate} from './translations.js';
 import {config} from './config.js';
 import {menu,categories,categoryNotes} from './menu.js';
 import {makeLine,totals,money,orderMessage} from './cart.js';
 const $=s=>document.querySelector(s);
 const cart=new Map();
+let billFile=null;
+let billUrl=null;
+let billRevision=0;
 const selections=new Map();
 const openCategories=new Set();
 const closedSearchCategories=new Set();
@@ -34,6 +38,7 @@ function renderMenu(){
   const items=matches.filter(i=>i.category===name);
   if(!items.length)continue;
   const section=el('section','menu-category');
+  section.id=`menu-category-${index}`;section.dataset.category=name;
   const heading=el('h3','category-heading');
   const panel=el('div','category-panel');panel.id=`category-panel-${index}`;
   const expanded=query?!closedSearchCategories.has(name):openCategories.has(name);
@@ -67,11 +72,21 @@ function renderItems(items,list){
   if(item.flavors)options.append(selectControl(item,'flavor','Flavour',item.flavors.map(f=>[f,t(f)])));
   if(item.butter||item.ghee)options.append(selectControl(item,'preparation','Preparation',[['Regular',t('Regular')],...(item.butter?[['Butter',`${t('Butter')} +${money(item.butter)}`]]:[]),...(item.ghee?[['Ghee',`${t('Ghee')} +${money(item.ghee)}`]]:[])]));
   card.append(options);
+  const photo=el('div','menu-photo');
+  const placeholder=el('span','menu-photo-placeholder',local('Photo coming soon','ફોટો ટૂંક સમયમાં આવશે'));
+  const image=el('img');
+  image.alt=t(item.name);image.loading='lazy';image.decoding='async';
+  image.width=640;image.height=360;image.style.opacity='0';
+  image.addEventListener('load',()=>{image.style.opacity='1';placeholder.hidden=true;});
+  image.addEventListener('error',()=>{image.style.opacity='0';placeholder.hidden=false;});
+  image.src=item.image.split('/').map(encodeURIComponent).join('/');
+  photo.append(image,placeholder);
   const bottom=el('div','item-bottom');const quantity=cart.get(line.key)?.quantity||0;
   const controls=stepper({...line,name:t(line.name),quantity},delta=>{const focus=delta>0?1:0;change(line,delta);const buttons=document.getElementById(item.id)?.querySelectorAll('.stepper button');(buttons?.[focus]?.disabled?buttons?.[1]:buttons?.[focus])?.focus();});
   controls.querySelectorAll('button').forEach((b,index)=>b.setAttribute('aria-label',local(`${index?'Add':'Remove'} one ${item.name}`,`${t(item.name)} ${index?'એક ઉમેરો':'એક ઘટાડો'}`)));
   controls.querySelector('output').setAttribute('aria-label',local(`Quantity of ${item.name}`,`${t(item.name)} ની સંખ્યા`));
-  bottom.append(el('span','line-subtotal',quantity?(line.unit===null?t('Price pending'):local(`Subtotal ${money(line.unit*quantity)}`,`પેટા કુલ ${money(line.unit*quantity)}`)):t('Add to your order')),controls);
+  const itemActions=el('div','item-actions');itemActions.append(photo,controls);
+  bottom.append(el('span','line-subtotal',quantity?(line.unit===null?t('Price pending'):local(`Subtotal ${money(line.unit*quantity)}`,`પેટા કુલ ${money(line.unit*quantity)}`)):t('Add to your order')),itemActions);
   card.append(bottom);list.append(card);
  }
 }
@@ -89,20 +104,42 @@ function updateMenuLanguage(){
  document.querySelectorAll('[data-language]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.language===language)));
  refresh();
 }
-function renderCart(){const list=$('#cart-lines');list.replaceChildren();const lines=[...cart.values()];$('#checkout').hidden=!lines.length;if(!lines.length){const empty=el('div','empty-cart');empty.append(el('h3','','Your favourites go here.'),el('p','','Explore the menu and add something delicious.'),button('Explore menu',()=>{$('#cart-dialog').close();location.hash='menu';},'button navy'));list.append(empty);return;}for(const line of lines){const row=el('article','cart-line');row.append(el('h3','',`${line.category} · ${line.name}`),el('p','',[line.size,line.flavor,line.preparation+' preparation',line.preorder?'Pre-order only':'',line.verify?'Price requires verification':''].filter(Boolean).join(' · ')));const bottom=el('div','cart-line-bottom');bottom.append(stepper(line,delta=>{const index=lines.findIndex(l=>l.key===line.key);change(line,delta);const rows=$('#cart-lines').querySelectorAll('.cart-line');const row=rows[Math.min(index,rows.length-1)];row?.querySelectorAll('.stepper button')[delta>0?1:0]?.focus();}),el('strong','',line.unit===null?`Price pending${line.extra?` + ${money(line.extra*line.quantity)} extras`:''}`:money(line.unit*line.quantity)),button('Remove',()=>{cart.delete(line.key);refresh();$('#close-cart').focus();},'remove',`Remove ${line.name} from order`));row.append(bottom);list.append(row);}const t=totals(lines);$('#total-label').textContent=t.pending?'Known-price subtotal':'Total';$('#cart-total').textContent=money(t.amount);$('#total-note').textContent=t.pending?'Size / seasonal items and their extras are additional. The restaurant must confirm their prices and the final total.':'Please confirm availability and any additional charges with the restaurant.';}
-function refresh(){
- renderMenu();renderCart();
- const lines=[...cart.values()];const summary=totals(lines);
- const list=$('#bar-items');list.replaceChildren();list.lang=language;
- list.setAttribute('aria-label',local('Selected items','પસંદ કરેલી વાનગીઓ'));
- list.tabIndex=lines.length?0:-1;
- if(!lines.length)list.append(el('li','bar-empty',local('No items selected','કોઈ વાનગી પસંદ કરેલી નથી')));
- for(const line of lines){
-  const options=[line.size,line.flavor,line.preparation==='Regular'?'':line.preparation].filter(Boolean).map(t);
-  const name=`${t(line.category)} · ${t(line.name)}${options.length?' / '+options.join(' / '):''} × ${line.quantity}`;
-  list.append(el('li','bar-item',name));
+// Store only static copy so switching back to English restores the original labels.
+const cartCopySelectors=['#cart-dialog .eyebrow','#cart-title','.customer-fields .field-name','.customer-fields label > span:not(.field-name)','#whatsapp-order','#generate-bill','#bill-heading','#share-bill','#download-bill','#customer-whatsapp','#bill-preview > p','#checkout > p:last-child','#view-order-label'];
+const cartCopy=cartCopySelectors.flatMap(selector=>[...document.querySelectorAll(selector)].map(node=>[node,node.textContent]));
+function renderCart(){
+ $('#cart-dialog').lang=language;
+ for(const [node,original] of cartCopy)node.textContent=t(original);
+ $('#close-cart').setAttribute('aria-label',t('Close order'));
+ $('#bill-image').alt=t('Generated order bill with items, quantities and prices');
+ const list=$('#cart-lines');list.replaceChildren();
+ const lines=[...cart.values()];$('#checkout').hidden=!lines.length;
+ if(!lines.length){
+  const empty=el('div','empty-cart');
+  empty.append(el('h3','',t('Your favourites go here.')),el('p','',t('Explore the menu and add something delicious.')),button(t('Explore menu'),()=>{$('#cart-dialog').close();location.hash='menu';},'button navy'));
+  list.append(empty);return;
  }
- $('#bar-count').textContent=summary.count?local(`${summary.count} items selected · scroll to see all`,`${summary.count} વાનગીઓ પસંદ કરેલી · બધી જોવા સ્ક્રોલ કરો`):local('Your next favourite awaits','તમારી મનપસંદ વાનગી પસંદ કરો');
+ for(const line of lines){
+  const row=el('article','cart-line');
+  const preparation=local(`${line.preparation} preparation`,`${t(line.preparation)} તૈયારી`);
+  const options=[t(line.size),t(line.flavor),preparation,line.preorder?t('Pre-order only'):'',line.verify?t('Price requires verification'):''].filter(Boolean);
+  row.append(el('h3','',`${t(line.category)} · ${t(line.name)}`),el('p','',options.join(' · ')));
+  const bottom=el('div','cart-line-bottom');
+  const price=line.unit===null?t('Price pending')+(line.extra?local(` + ${money(line.extra*line.quantity)} extras`,` + ${money(line.extra*line.quantity)} વધારાના`):''):money(line.unit*line.quantity);
+  bottom.append(el('span','cart-quantity',`${t('Qty')}: ${line.quantity}`),el('strong','',price));
+  row.append(bottom);list.append(row);
+ }
+ const summary=totals(lines);
+ $('#total-label').textContent=t(summary.pending?'Known-price subtotal':'Total');
+ $('#cart-total').textContent=money(summary.amount);
+ $('#total-note').textContent=t(summary.pending?'Size / seasonal items and their extras are additional. The restaurant must confirm their prices and the final total.':'Please confirm availability and any additional charges with the restaurant.');
+}
+function refresh(){
+ invalidateBill();
+ renderMenu();renderCart();
+ const summary=totals([...cart.values()]);
+ $('#bar-count').textContent=local(`${summary.count} ${summary.count===1?'item':'items'}`,`${summary.count} વાનગીઓ`);
+ $('#bar-count').lang=language;
  $('#cart-count').textContent=summary.count;
 }
 document.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>{
@@ -116,7 +153,7 @@ document.querySelectorAll('[data-category]').forEach(a=>a.addEventListener('clic
 document.querySelectorAll('[data-cart]').forEach(b=>b.addEventListener('click',()=>{$('#cart-dialog').showModal();}));
 $('#close-cart').addEventListener('click',()=>$('#cart-dialog').close());
 $('#cart-dialog').addEventListener('click',e=>{if(e.target===$('#cart-dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();}});
-$('#whatsapp-order').addEventListener('click',()=>{if(!cart.size)return;const message=orderMessage([...cart.values()],{name:$('#customer-name').value.trim(),phone:$('#customer-phone').value.trim(),paid:$('#paid').checked});window.open(`https://wa.me/${config.whatsapp}?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');});
+$('#whatsapp-order').addEventListener('click',()=>{if(!cart.size)return;const message=orderMessage([...cart.values()],{name:$('#customer-name').value.trim(),phone:$('#customer-phone').value.trim()});window.open(`https://wa.me/${config.whatsapp}?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');});
 $('#year').textContent=new Date().getFullYear();
 if(config.address){$('#address').textContent=config.address;$('#footer-address').textContent=config.address;}
 if(config.creatorCredit)$('#credit').textContent=` · ${config.creatorCredit}`;
@@ -126,13 +163,13 @@ for(const [key,label] of [['email','Email'],['instagram','Instagram'],['youtube'
 updateMenuLanguage();
 
 // Reuse the configured destinations for the icon cards.
-for(const key of ['instagram','youtube']){
+for(const key of ['instagram']){
  if(!config[key])continue;
  const placeholder=document.querySelector(`[data-connect="${key}"]`);
  const link=el('a','connect-link');
  link.href=config[key];link.target='_blank';link.rel='noopener noreferrer';
  link.dataset.connect=key;link.append(...placeholder.childNodes);
- const label=key==='instagram'?'Follow us on Instagram':'Watch us on YouTube';
+ const label='Follow us on Instagram';
  link.setAttribute('aria-label',label);link.title=label;
  placeholder.replaceWith(link);
 }
@@ -153,3 +190,54 @@ siteHeader.querySelector('.brand').addEventListener('click',event=>{
  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 });
 updateHeader();
+
+function invalidateBill(){
+ billRevision++;
+ if(billUrl)URL.revokeObjectURL(billUrl);
+ billUrl=null;billFile=null;
+ $('#bill-preview').hidden=true;
+ $('#bill-image').removeAttribute('src');
+ $('#download-bill').removeAttribute('href');
+ $('#bill-status').textContent=t('');
+}
+for(const id of ['customer-name','customer-phone'])$('#'+id).addEventListener('input',invalidateBill);
+$('#generate-bill').addEventListener('click',async()=>{
+ if(!cart.size)return;
+ invalidateBill();
+ const revision=billRevision;
+ const button=$('#generate-bill');button.disabled=true;
+ $('#bill-status').textContent=t('Generating bill image…');
+ try{
+  const file=await createBillImage([...cart.values()],{name:$('#customer-name').value.trim(),phone:$('#customer-phone').value.trim()},config);
+  if(revision!==billRevision)return;
+  billFile=file;billUrl=URL.createObjectURL(file);
+  $('#bill-image').src=billUrl;
+  $('#download-bill').href=billUrl;$('#download-bill').download=file.name;
+  $('#bill-preview').hidden=false;
+  $('#bill-status').textContent=t('Bill image is ready. Share or download it below.');
+  $('#bill-preview').scrollIntoView({block:'nearest'});
+ }catch(error){if(revision===billRevision)$('#bill-status').textContent=t(error.message);}
+ finally{button.disabled=false;}
+});
+$('#share-bill').addEventListener('click',async()=>{
+ if(!billFile)return;
+ try{
+  if(navigator.share&&navigator.canShare?.({files:[billFile]})){
+   await navigator.share({files:[billFile],title:'Navy Non-Veg order bill'});
+   $('#bill-status').textContent=t('Share action completed. Check your messaging app for delivery.');
+  }else{
+   $('#bill-status').textContent=t('Image sharing is unavailable in this browser. Download the image, then attach it in the customer’s WhatsApp chat.');
+   $('#download-bill').focus();
+  }
+ }catch(error){$('#bill-status').textContent=t(error.name==='AbortError'?'Sharing cancelled. The image is still ready.':'Could not share. Download the image and attach it in WhatsApp instead.');}
+});
+$('#customer-whatsapp').addEventListener('click',()=>{
+ if(!billFile)return;
+ const number=customerWhatsAppNumber($('#customer-phone').value);
+ if(!number){$('#bill-status').textContent=t('Enter a valid Indian customer mobile number above, then generate the bill again.');$('#customer-phone').focus();return;}
+ const message='Hello, here is your Navy Non-Veg order bill. Please see the attached image.';
+ window.open(`https://wa.me/${number}?text=${encodeURIComponent(message)}`,'_blank','noopener,noreferrer');
+ $('#bill-status').textContent=t('Attach the downloaded bill image in the customer’s chat and press Send.');
+});
+
+document.querySelector('[data-connect="call"]').href=`tel:${config.phone}`;

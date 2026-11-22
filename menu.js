@@ -27,3 +27,16 @@ export const menu = [
  ...rows('Scampi',[['Fry',null],['Semi Gravy (Red)',null],['Semi Gravy (Green)',null],['Full Gravy',null],['Khima',430],['Dal Scampi',450]],{butter:50}),
  ...rows('Seasonal Fish',['Modar','Bumla','Gariyu','Levta','Chelyu','Surmay','Alvo','Baagro','Morva','Jipto'].map(name=>[name,null])),
 ];
+
+// Unique names use asset/Butter Chicken.png. Repeated names use a category
+// folder, e.g. asset/Prawns/Fry.png, so different dishes never share a photo.
+const imageFileName = name => name.replace(/[<>:"/\\|?*]/g, '-');
+const imageNameCounts = new Map();
+for (const item of menu) {
+ const file = imageFileName(item.name);
+ imageNameCounts.set(file, (imageNameCounts.get(file) || 0) + 1);
+}
+for (const item of menu) {
+ const file = imageFileName(item.name);
+ item.image = `asset/${imageNameCounts.get(file) > 1 ? imageFileName(item.category) + '/' : ''}${file}.png`;
+}

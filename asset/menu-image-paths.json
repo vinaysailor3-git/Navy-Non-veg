@@ -1,0 +1,457 @@
+[
+  {
+    "category": "Egg",
+    "name": "Boil",
+    "image": "asset/Boil.png"
+  },
+  {
+    "category": "Egg",
+    "name": "Omlet",
+    "image": "asset/Omlet.png"
+  },
+  {
+    "category": "Egg",
+    "name": "Boil Green Fry",
+    "image": "asset/Boil Green Fry.png"
+  },
+  {
+    "category": "Egg",
+    "name": "Fry",
+    "image": "asset/Egg/Fry.png"
+  },
+  {
+    "category": "Egg",
+    "name": "Kachu",
+    "image": "asset/Kachu.png"
+  },
+  {
+    "category": "Egg",
+    "name": "Khima — Red",
+    "image": "asset/Khima — Red.png"
+  },
+  {
+    "category": "Egg",
+    "name": "Khima — Green",
+    "image": "asset/Khima — Green.png"
+  },
+  {
+    "category": "Egg",
+    "name": "Fry — Red",
+    "image": "asset/Fry — Red.png"
+  },
+  {
+    "category": "Egg",
+    "name": "Fry — Green",
+    "image": "asset/Fry — Green.png"
+  },
+  {
+    "category": "Egg",
+    "name": "Curry — Red",
+    "image": "asset/Curry — Red.png"
+  },
+  {
+    "category": "Egg",
+    "name": "Curry — Green",
+    "image": "asset/Curry — Green.png"
+  },
+  {
+    "category": "Egg",
+    "name": "Rice — Green",
+    "image": "asset/Rice — Green.png"
+  },
+  {
+    "category": "Chicken",
+    "name": "Fry (Boneless)",
+    "image": "asset/Fry (Boneless).png"
+  },
+  {
+    "category": "Chicken",
+    "name": "Fry (With Bone)",
+    "image": "asset/Fry (With Bone).png"
+  },
+  {
+    "category": "Chicken",
+    "name": "Drumstick (Garlic/Patra) (3 pcs)",
+    "image": "asset/Drumstick (Garlic-Patra) (3 pcs).png"
+  },
+  {
+    "category": "Chicken",
+    "name": "Soup",
+    "image": "asset/Chicken/Soup.png"
+  },
+  {
+    "category": "Chicken",
+    "name": "Gravy (Boneless)",
+    "image": "asset/Gravy (Boneless).png"
+  },
+  {
+    "category": "Chicken",
+    "name": "Gravy (With Bone)",
+    "image": "asset/Gravy (With Bone).png"
+  },
+  {
+    "category": "Chicken",
+    "name": "Lemon Chicken",
+    "image": "asset/Lemon Chicken.png"
+  },
+  {
+    "category": "Chicken",
+    "name": "Butter Chicken",
+    "image": "asset/Butter Chicken.png"
+  },
+  {
+    "category": "Chicken",
+    "name": "Gauthi Chicken",
+    "image": "asset/Gauthi Chicken.png"
+  },
+  {
+    "category": "Chicken",
+    "name": "Rice (Boneless)",
+    "image": "asset/Rice (Boneless).png"
+  },
+  {
+    "category": "Chicken",
+    "name": "Rice (With Bone)",
+    "image": "asset/Rice (With Bone).png"
+  },
+  {
+    "category": "Chicken",
+    "name": "Khichdi (Boneless)",
+    "image": "asset/Khichdi (Boneless).png"
+  },
+  {
+    "category": "Chicken",
+    "name": "Gravy Rice",
+    "image": "asset/Gravy Rice.png"
+  },
+  {
+    "category": "Mutton",
+    "name": "Mutton Bheja",
+    "image": "asset/Mutton Bheja.png"
+  },
+  {
+    "category": "Mutton",
+    "name": "Mutton Gravy",
+    "image": "asset/Mutton Gravy.png"
+  },
+  {
+    "category": "Mutton",
+    "name": "Paya Soup",
+    "image": "asset/Paya Soup.png"
+  },
+  {
+    "category": "Extras",
+    "name": "Pav (2 pcs)",
+    "image": "asset/Pav (2 pcs).png"
+  },
+  {
+    "category": "Extras",
+    "name": "Tandoori Nan Plain",
+    "image": "asset/Tandoori Nan Plain.png"
+  },
+  {
+    "category": "Extras",
+    "name": "Tandoori Nan Butter",
+    "image": "asset/Tandoori Nan Butter.png"
+  },
+  {
+    "category": "Extras",
+    "name": "Garlic Nan",
+    "image": "asset/Garlic Nan.png"
+  },
+  {
+    "category": "Extras",
+    "name": "Tandoori Roti Plain",
+    "image": "asset/Tandoori Roti Plain.png"
+  },
+  {
+    "category": "Extras",
+    "name": "Tandoori Roti Butter",
+    "image": "asset/Tandoori Roti Butter.png"
+  },
+  {
+    "category": "Extras",
+    "name": "Chapati",
+    "image": "asset/Chapati.png"
+  },
+  {
+    "category": "Extras",
+    "name": "Chapati — Butter",
+    "image": "asset/Chapati — Butter.png"
+  },
+  {
+    "category": "Extras",
+    "name": "Rotla",
+    "image": "asset/Rotla.png"
+  },
+  {
+    "category": "Extras",
+    "name": "Rotla — Butter",
+    "image": "asset/Rotla — Butter.png"
+  },
+  {
+    "category": "Extras",
+    "name": "Khichdi",
+    "image": "asset/Extras/Khichdi.png"
+  },
+  {
+    "category": "Extras",
+    "name": "Rice (Half)",
+    "image": "asset/Rice (Half).png"
+  },
+  {
+    "category": "Extras",
+    "name": "Rice (Full)",
+    "image": "asset/Rice (Full).png"
+  },
+  {
+    "category": "Extras",
+    "name": "Jeera Rice",
+    "image": "asset/Jeera Rice.png"
+  },
+  {
+    "category": "Extras",
+    "name": "Green Chatani (Hot)",
+    "image": "asset/Green Chatani (Hot).png"
+  },
+  {
+    "category": "Extras",
+    "name": "Green Chatani",
+    "image": "asset/Green Chatani.png"
+  },
+  {
+    "category": "Extras",
+    "name": "Tomato Plate",
+    "image": "asset/Tomato Plate.png"
+  },
+  {
+    "category": "Extras",
+    "name": "Roasted Papad",
+    "image": "asset/Roasted Papad.png"
+  },
+  {
+    "category": "Extras",
+    "name": "Fry Papad",
+    "image": "asset/Fry Papad.png"
+  },
+  {
+    "category": "Soft Drinks",
+    "name": "Thumps Up",
+    "image": "asset/Thumps Up.png"
+  },
+  {
+    "category": "Soft Drinks",
+    "name": "Coke",
+    "image": "asset/Coke.png"
+  },
+  {
+    "category": "Soft Drinks",
+    "name": "Sprite",
+    "image": "asset/Sprite.png"
+  },
+  {
+    "category": "Soft Drinks",
+    "name": "Maza",
+    "image": "asset/Maza.png"
+  },
+  {
+    "category": "Soft Drinks",
+    "name": "Sosyo",
+    "image": "asset/Sosyo.png"
+  },
+  {
+    "category": "Soft Drinks",
+    "name": "Butter Milk (Chhas)",
+    "image": "asset/Butter Milk (Chhas).png"
+  },
+  {
+    "category": "Indian Salmon — Dara Fish",
+    "name": "Regular Fry",
+    "image": "asset/Indian Salmon — Dara Fish/Regular Fry.png"
+  },
+  {
+    "category": "Indian Salmon — Dara Fish",
+    "name": "Green Chatni Masala Fry",
+    "image": "asset/Green Chatni Masala Fry.png"
+  },
+  {
+    "category": "Indian Salmon — Dara Fish",
+    "name": "Semi Gravy",
+    "image": "asset/Semi Gravy.png"
+  },
+  {
+    "category": "Indian Salmon — Dara Fish",
+    "name": "Full Gravy",
+    "image": "asset/Indian Salmon — Dara Fish/Full Gravy.png"
+  },
+  {
+    "category": "Indian Salmon — Dara Fish",
+    "name": "Biryani",
+    "image": "asset/Biryani.png"
+  },
+  {
+    "category": "Indian Salmon — Dara Fish",
+    "name": "Fish Tikka (Boneless)",
+    "image": "asset/Fish Tikka (Boneless).png"
+  },
+  {
+    "category": "Indian Salmon — Dara Fish",
+    "name": "Patra Fish",
+    "image": "asset/Patra Fish.png"
+  },
+  {
+    "category": "Prawns",
+    "name": "Fry",
+    "image": "asset/Prawns/Fry.png"
+  },
+  {
+    "category": "Prawns",
+    "name": "Semi Gravy — Red",
+    "image": "asset/Semi Gravy — Red.png"
+  },
+  {
+    "category": "Prawns",
+    "name": "Semi Gravy — Green",
+    "image": "asset/Semi Gravy — Green.png"
+  },
+  {
+    "category": "Prawns",
+    "name": "Full Gravy — Red",
+    "image": "asset/Full Gravy — Red.png"
+  },
+  {
+    "category": "Prawns",
+    "name": "Garlic Butter",
+    "image": "asset/Garlic Butter.png"
+  },
+  {
+    "category": "Prawns",
+    "name": "Rice",
+    "image": "asset/Rice.png"
+  },
+  {
+    "category": "Prawns",
+    "name": "Khichdi",
+    "image": "asset/Prawns/Khichdi.png"
+  },
+  {
+    "category": "Crabs",
+    "name": "Fry",
+    "image": "asset/Crabs/Fry.png"
+  },
+  {
+    "category": "Crabs",
+    "name": "Gravy (Red)",
+    "image": "asset/Gravy (Red).png"
+  },
+  {
+    "category": "Crabs",
+    "name": "Semi Gravy (Red)",
+    "image": "asset/Crabs/Semi Gravy (Red).png"
+  },
+  {
+    "category": "Crabs",
+    "name": "Soup",
+    "image": "asset/Crabs/Soup.png"
+  },
+  {
+    "category": "Crabs",
+    "name": "Khima",
+    "image": "asset/Crabs/Khima.png"
+  },
+  {
+    "category": "Pomfret (Paplet)",
+    "name": "Regular Fry",
+    "image": "asset/Pomfret (Paplet)/Regular Fry.png"
+  },
+  {
+    "category": "Pomfret (Paplet)",
+    "name": "White Masala",
+    "image": "asset/White Masala.png"
+  },
+  {
+    "category": "Pomfret (Paplet)",
+    "name": "Green Paplet",
+    "image": "asset/Green Paplet.png"
+  },
+  {
+    "category": "Scampi",
+    "name": "Fry",
+    "image": "asset/Scampi/Fry.png"
+  },
+  {
+    "category": "Scampi",
+    "name": "Semi Gravy (Red)",
+    "image": "asset/Scampi/Semi Gravy (Red).png"
+  },
+  {
+    "category": "Scampi",
+    "name": "Semi Gravy (Green)",
+    "image": "asset/Semi Gravy (Green).png"
+  },
+  {
+    "category": "Scampi",
+    "name": "Full Gravy",
+    "image": "asset/Scampi/Full Gravy.png"
+  },
+  {
+    "category": "Scampi",
+    "name": "Khima",
+    "image": "asset/Scampi/Khima.png"
+  },
+  {
+    "category": "Scampi",
+    "name": "Dal Scampi",
+    "image": "asset/Dal Scampi.png"
+  },
+  {
+    "category": "Seasonal Fish",
+    "name": "Modar",
+    "image": "asset/Modar.png"
+  },
+  {
+    "category": "Seasonal Fish",
+    "name": "Bumla",
+    "image": "asset/Bumla.png"
+  },
+  {
+    "category": "Seasonal Fish",
+    "name": "Gariyu",
+    "image": "asset/Gariyu.png"
+  },
+  {
+    "category": "Seasonal Fish",
+    "name": "Levta",
+    "image": "asset/Levta.png"
+  },
+  {
+    "category": "Seasonal Fish",
+    "name": "Chelyu",
+    "image": "asset/Chelyu.png"
+  },
+  {
+    "category": "Seasonal Fish",
+    "name": "Surmay",
+    "image": "asset/Surmay.png"
+  },
+  {
+    "category": "Seasonal Fish",
+    "name": "Alvo",
+    "image": "asset/Alvo.png"
+  },
+  {
+    "category": "Seasonal Fish",
+    "name": "Baagro",
+    "image": "asset/Baagro.png"
+  },
+  {
+    "category": "Seasonal Fish",
+    "name": "Morva",
+    "image": "asset/Morva.png"
+  },
+  {
+    "category": "Seasonal Fish",
+    "name": "Jipto",
+    "image": "asset/Jipto.png"
+  }
+]

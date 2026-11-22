@@ -21,10 +21,10 @@ test('unmapped size prices are never silently charged and extras are disclosed',
  assert.equal(totals([pending]).pending,true);
  const msg=orderMessage([pending]);assert.match(msg,/Known-price subtotal/);assert.match(msg,/price to confirm \(extras ₹150\)/);assert.match(msg,/final total to confirm/);
 });
-test('WhatsApp contains variants, quantities, preorder and unverified payment details',()=>{
+test('WhatsApp contains variants, quantities, preorder and customer details',()=>{
  const item=menu.find(i=>i.category==='Crabs'&&i.name==='Soup');
- const msg=orderMessage([{...makeLine(item,{preparation:'Butter'}),quantity:2}],{name:'A & B',phone:'123',paid:true});
- assert.match(msg,/× 2 — ₹1,300/);assert.match(msg,/Pre-order only/);assert.match(msg,/customer reports paid — not verified/);
+ const msg=orderMessage([{...makeLine(item,{preparation:'Butter'}),quantity:2}],{name:'A & B',phone:'123'});
+ assert.match(msg,/× 2 — ₹1,300/);assert.match(msg,/Pre-order only/);assert.doesNotMatch(msg,/Payment:/);assert.match(msg,/Customer: A & B/);
  const url=new URL('https://wa.me/919081219157?text='+encodeURIComponent(msg));assert.equal(url.searchParams.get('text'),msg);
  assert.equal(url.pathname,'/919081219157');
 });
