@@ -34,3 +34,60 @@ document.querySelector('[data-connect="call"]').href=`tel:${config.phone}`;
 document.querySelector('[data-connect="whatsapp"]').href=`https://wa.me/${config.whatsapp}`;
 document.querySelector('[data-connect="maps"]').href=config.maps;
 document.querySelector('[data-preorder-enquiry]').href=`https://wa.me/${config.whatsapp}?text=${encodeURIComponent('Hello Navy Non-Veg, I would like to enquire about the pre-order menu.')}`;
+
+function initMapPreview(){
+ const container=document.getElementById('map-container');
+ if(!container)return;
+ const iframe=container.querySelector('iframe');
+ const preview=document.getElementById('map-preview');
+
+ function activateMap(){
+  container.classList.add('is-active');
+  if(preview)preview.setAttribute('aria-hidden','true');
+ }
+
+ function deactivateMap(){
+  container.classList.remove('is-active','is-hovered');
+  if(preview)preview.setAttribute('aria-hidden','false');
+ }
+
+ container.addEventListener('mouseenter',()=>{
+  container.classList.add('is-hovered');
+ });
+
+ container.addEventListener('mouseleave',()=>{
+  container.classList.remove('is-hovered');
+ });
+
+ container.addEventListener('click',activateMap);
+ container.addEventListener('pointerdown',activateMap,{passive:true});
+ container.addEventListener('keydown',event=>{
+  if(event.key==='Enter'||event.key===' '){
+   event.preventDefault();
+   activateMap();
+   iframe?.focus();
+  }else if(event.key==='Escape'){
+   deactivateMap();
+   container.focus();
+  }
+ });
+
+ window.addEventListener('blur',()=>{
+  if(document.activeElement===iframe){
+   activateMap();
+  }
+ });
+
+ document.addEventListener('click',event=>{
+  if(!container.contains(event.target)){
+   deactivateMap();
+  }
+ });
+
+ document.addEventListener('pointerdown',event=>{
+  if(!container.contains(event.target)){
+   deactivateMap();
+  }
+ },{passive:true});
+}
+initMapPreview();
