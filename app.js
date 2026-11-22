@@ -90,7 +90,21 @@ function updateMenuLanguage(){
  refresh();
 }
 function renderCart(){const list=$('#cart-lines');list.replaceChildren();const lines=[...cart.values()];$('#checkout').hidden=!lines.length;if(!lines.length){const empty=el('div','empty-cart');empty.append(el('h3','','Your favourites go here.'),el('p','','Explore the menu and add something delicious.'),button('Explore menu',()=>{$('#cart-dialog').close();location.hash='menu';},'button navy'));list.append(empty);return;}for(const line of lines){const row=el('article','cart-line');row.append(el('h3','',`${line.category} · ${line.name}`),el('p','',[line.size,line.flavor,line.preparation+' preparation',line.preorder?'Pre-order only':'',line.verify?'Price requires verification':''].filter(Boolean).join(' · ')));const bottom=el('div','cart-line-bottom');bottom.append(stepper(line,delta=>{const index=lines.findIndex(l=>l.key===line.key);change(line,delta);const rows=$('#cart-lines').querySelectorAll('.cart-line');const row=rows[Math.min(index,rows.length-1)];row?.querySelectorAll('.stepper button')[delta>0?1:0]?.focus();}),el('strong','',line.unit===null?`Price pending${line.extra?` + ${money(line.extra*line.quantity)} extras`:''}`:money(line.unit*line.quantity)),button('Remove',()=>{cart.delete(line.key);refresh();$('#close-cart').focus();},'remove',`Remove ${line.name} from order`));row.append(bottom);list.append(row);}const t=totals(lines);$('#total-label').textContent=t.pending?'Known-price subtotal':'Total';$('#cart-total').textContent=money(t.amount);$('#total-note').textContent=t.pending?'Size / seasonal items and their extras are additional. The restaurant must confirm their prices and the final total.':'Please confirm availability and any additional charges with the restaurant.';}
-function refresh(){renderMenu();renderCart();const t=totals([...cart.values()]);$('#bar-total').textContent=money(t.amount)+(t.pending?' + pending':'');$('#bar-count').textContent=t.count?`${t.count} item${t.count===1?'':'s'} selected`:'Your next favourite awaits';$('#cart-count').textContent=t.count;}
+function refresh(){
+ renderMenu();renderCart();
+ const lines=[...cart.values()];const summary=totals(lines);
+ const list=$('#bar-items');list.replaceChildren();list.lang=language;
+ list.setAttribute('aria-label',local('Selected items','પસંદ કરેલી વાનગીઓ'));
+ list.tabIndex=lines.length?0:-1;
+ if(!lines.length)list.append(el('li','bar-empty',local('No items selected','કોઈ વાનગી પસંદ કરેલી નથી')));
+ for(const line of lines){
+  const options=[line.size,line.flavor,line.preparation==='Regular'?'':line.preparation].filter(Boolean).map(t);
+  const name=`${t(line.category)} · ${t(line.name)}${options.length?' / '+options.join(' / '):''} × ${line.quantity}`;
+  list.append(el('li','bar-item',name));
+ }
+ $('#bar-count').textContent=summary.count?local(`${summary.count} items selected · scroll to see all`,`${summary.count} વાનગીઓ પસંદ કરેલી · બધી જોવા સ્ક્રોલ કરો`):local('Your next favourite awaits','તમારી મનપસંદ વાનગી પસંદ કરો');
+ $('#cart-count').textContent=summary.count;
+}
 document.querySelectorAll('[data-language]').forEach(b=>b.addEventListener('click',()=>{
  language=b.dataset.language;
  try { localStorage.setItem('navy-menu-language',language); } catch {}
@@ -124,3 +138,18 @@ for(const key of ['instagram','youtube']){
 }
 document.querySelector('[data-connect="whatsapp"]').href=`https://wa.me/${config.whatsapp}`;
 document.querySelector('[data-connect="maps"]').href=config.maps;
+
+// Fixed positioning keeps header resizing independent of document scroll position.
+const siteHeader=document.getElementById('site-header');
+function updateHeader(){
+ const compact=window.scrollY>32;
+ siteHeader.classList.toggle('is-compact',compact);
+ document.documentElement.classList.toggle('header-compact',compact);
+}
+window.addEventListener('scroll',updateHeader,{passive:true});
+window.addEventListener('pageshow',updateHeader);
+siteHeader.querySelector('.brand').addEventListener('click',event=>{
+ event.preventDefault();
+ window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+});
+updateHeader();
