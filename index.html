@@ -1,14 +1,28 @@
 <!doctype html>
-<html lang="en" class="is-loading"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0B1F3A"><meta name="description" content="Explore Navy Non-Veg's seafood, chicken, mutton and egg menu. Build your order and send it on WhatsApp."><title>Navy Non-Veg · Freshly prepared. Full of flavour.</title><link rel="stylesheet" href="styles.css"><script type="module" src="app.js"></script></head>
+<html lang="en" class="is-loading"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0B1F3A"><meta name="description" content="Explore Navy Non-Veg's seafood, chicken, mutton and egg menu. Build your order and send it on WhatsApp."><title>Navy Non-Veg · Freshly prepared. Full of flavour.</title><link rel="stylesheet" href="styles.css"><script defer src="app.bundle.js"></script></head>
 <body class="is-loading">
 <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Loading Navy Non-Veg">
-  <div class="preloader-inner">
-    <img src="asset/logo.png" alt="Navy Non-Veg logo" class="preloader-logo" width="240" height="280">
+  <div class="preloader-scene" aria-hidden="true">
+    <div class="preloader-card-motion">
+      <div class="preloader-card">
+        <img src="asset/logo.png" alt="" class="preloader-logo" width="155" height="185" fetchpriority="high">
+        <span class="preloader-card-caption">SEAFOOD &amp; MORE</span>
+      </div>
+      <div class="preloader-reflection">
+        <div class="preloader-card">
+          <img src="asset/logo.png" alt="" class="preloader-logo" width="155" height="185">
+          <span class="preloader-card-caption">SEAFOOD &amp; MORE</span>
+        </div>
+      </div>
+    </div>
+    <div class="preloader-caption">Preparing your experience<span>...</span></div>
   </div>
 </div>
+<noscript><style>.preloader{display:none}html.is-loading,body.is-loading{overflow:auto}</style></noscript>
 <script>
 (function(){
-  var st=performance.now(),minD=2000,done=false;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var st=performance.now(),minD=reduced?0:2000,done=false;
   function finish(){
     if(done)return;done=true;
     var el=document.getElementById('preloader');

@@ -2,8 +2,21 @@
 <html lang="en" class="is-loading"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0B1F3A"><meta name="description" content="Explore Navy Non-Veg's upcoming pre-order menu. Contact the restaurant for pre-order enquiries."><title>Pre Order Menu · Navy Non-Veg</title><link rel="stylesheet" href="styles.css"><script type="module" src="pre-order-menu.js"></script></head>
 <body class="preorder-page is-loading">
 <div id="preloader" class="preloader" role="status" aria-live="polite" aria-label="Loading Navy Non-Veg">
-  <div class="preloader-inner">
-    <img src="asset/logo.png" alt="Navy Non-Veg logo" class="preloader-logo" width="240" height="280">
+  <div class="preloader-glass">
+    <div class="preloader-spinner" aria-hidden="true">
+      <svg class="preloader-ring" viewBox="0 0 300 300" width="300" height="300">
+        <defs>
+          <linearGradient id="preloader-glass-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0b1f3a" stop-opacity="0.95"/>
+            <stop offset="45%" stop-color="#d6a85c" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#0b1f3a" stop-opacity="0.05"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-track" cx="150" cy="150" r="140"/>
+        <circle class="ring-arc" cx="150" cy="150" r="140" stroke="url(#preloader-glass-glow)"/>
+      </svg>
+    </div>
+    <img src="asset/logo.png" alt="Navy Non-Veg logo" class="preloader-logo" width="155" height="185">
   </div>
 </div>
 <script>

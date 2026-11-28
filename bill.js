@@ -9,34 +9,48 @@ export function customerWhatsAppNumber(value) {
  return /^91[6-9]\d{9}$/.test(digits)?digits:null;
 }
 
+const billLogoSource='asset/logo.png';
+async function loadBillLogo() {
+ const logo=new Image();
+ await new Promise((resolve,reject)=>{
+  logo.onload=resolve;
+  logo.onerror=()=>reject(new Error('Could not load the bill logo. Please try again.'));
+  logo.src=billLogoSource;
+ });
+ return logo;
+}
+
 // Draw directly from order data: no remote images or customer-data uploads.
 export async function createBillImage(lines, customer, restaurant) {
  if(!lines.length)throw new Error('Add items before generating a bill.');
  await document.fonts.ready;
+ const logo=await loadBillLogo();
  const canvas=document.createElement('canvas');
  canvas.width=800;
  const context=canvas.getContext('2d');
  if(!context)throw new Error('Image generation is not supported in this browser.');
  const blocks=[];
- let y=52;
- function text(value,{size=22,bold=false,color='#252A31',width=696,gap=12}={}){
+ const logoHeight=90;
+ const logoWidth=logoHeight*logo.naturalWidth/logo.naturalHeight;
+ const headerX=52+logoWidth+22;
+ let y=58;
+ function text(value,{size=22,bold=false,color='#252A31',x=52,width=748-x,gap=12}={}){
   context.font=`${bold?'600':'400'} ${size}px Arial, sans-serif`;
   const paragraphs=String(value).split('\n');
   for(const paragraph of paragraphs){
    let line='';
    for(const char of paragraph){
-    if(context.measureText(line+char).width>width&&line){blocks.push({text:line,y,size,bold,color});y+=size*1.45;line='';}
+    if(context.measureText(line+char).width>width&&line){blocks.push({text:line,x,y,size,bold,color});y+=size*1.45;line='';}
     line+=char;
    }
-   blocks.push({text:line,y,size,bold,color});y+=size*1.45;
+   blocks.push({text:line,x,y,size,bold,color});y+=size*1.45;
   }
   y+=gap;
  }
  function rule(){blocks.push({rule:true,y});y+=26;}
- text(restaurant.name.toUpperCase(),{size:36,bold:true,color:'#0B1F3A'});
- text('ORDER BILL',{size:18,bold:true,color:'#80602e'});
- if(restaurant.address)text(restaurant.address,{size:18});
- text(`Restaurant: ${restaurant.phone}`,{size:18});
+ text(restaurant.name.toUpperCase(),{x:headerX,size:28,bold:true,color:'#0B1F3A',gap:4});
+ text('ORDER BILL',{x:headerX,size:16,bold:true,color:'#80602e',gap:0});
+ y=Math.max(y,52+logoHeight)+18;
  text(new Date().toLocaleString('en-IN'),{size:17});
  rule();
  if(customer.name)text(`Customer: ${customer.name}`,{size:22,bold:true});
@@ -55,15 +69,19 @@ export async function createBillImage(lines, customer, restaurant) {
  text(`${summary.count} items`,{size:20});
  if(summary.pending)text('Additional items and their extras require pricing. Final total to be confirmed.',{size:19});
  text('Order summary only — not a tax invoice or payment receipt. Availability, final charges and order acceptance require restaurant confirmation.',{size:17,color:'#555b63'});
+ rule();
+ text('Thank you for your visit!',{size:24,bold:true,color:'#0B1F3A'});
+ text('Please come again!',{size:20,color:'#80602e'});
  const height=Math.ceil(y+30);
  if(height>30000)throw new Error('This order is too long for one image. Please generate smaller bills.');
  canvas.height=height;
  context.fillStyle='#FFFFFF';context.fillRect(0,0,800,height);
  context.fillStyle='#D6A85C';context.fillRect(0,0,800,9);
+ context.drawImage(logo,52,52,logoWidth,logoHeight);
  context.textBaseline='top';
  for(const block of blocks){
   if(block.rule){context.strokeStyle='#deddd7';context.beginPath();context.moveTo(52,block.y);context.lineTo(748,block.y);context.stroke();continue;}
-  context.fillStyle=block.color;context.font=`${block.bold?'600':'400'} ${block.size}px Arial, sans-serif`;context.fillText(block.text,52,block.y);
+  context.fillStyle=block.color;context.font=`${block.bold?'600':'400'} ${block.size}px Arial, sans-serif`;context.fillText(block.text,block.x,block.y);
  }
  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
  if(!blob)throw new Error('Could not generate the image. Please try again.');
